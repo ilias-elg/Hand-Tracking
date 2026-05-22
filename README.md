@@ -1,52 +1,31 @@
-🖐️ Gesture Controller : Web & MediaPipe
-Un projet éducatif qui permet de contrôler une page web à l'aide de gestes de la main, grâce à la bibliothèque MediaPipe Hands de Google.
+🖐️ Gesture Controller
+Une application web interactive permettant de contrôler le comportement de la page à l'aide de gestes de la main, alimentée par MediaPipe Hands.
 
-Ce projet démontre comment intégrer la vision par ordinateur directement dans le navigateur en utilisant JavaScript, sans avoir besoin d'installer de backend complexe.
+📖 Présentation
+Ce projet démontre l'intégration de la vision par ordinateur dans le navigateur. Il permet aux utilisateurs d'interagir avec une interface web sans contact, en utilisant uniquement une webcam.
 
-🚀 Fonctionnalités
-Contrôle visuel : Affichez ou masquez une boîte d'information en ouvrant ou fermant la main.
+🛠️ Fonctionnalités
+Contrôle d'affichage : Ouvrir la main affiche une boîte d'information ; fermer le poing la masque.
 
-Navigation gestuelle : Faites défiler la page (scroll) vers le haut ou vers le bas en utilisant le geste "pince" (pouce + index fermés).
+Navigation gestuelle : Utiliser le geste "pince" (pouce et index repliés) permet de faire défiler la page (scroll) vers le haut ou vers le bas en déplaçant la main verticalement.
 
-Temps réel : Analyse fluide des 21 points de repère (landmarks) de la main via la webcam.
+Traitement en temps réel : Analyse des 21 points de repère de la main directement côté client.
 
-🛠️ Stack Technique
-HTML5 : Structure sémantique de la page.
+⚙️ Stack Technique
+Frontend : HTML5, CSS3 (Flexbox), JavaScript (Vanilla).
 
-CSS3 : Mise en page (Flexbox) et design réactif.
+IA/Vision : MediaPipe Hands (chargé via CDN).
 
-JavaScript (Vanilla) : Logique métier et manipulation du DOM.
-
-MediaPipe Hands : Bibliothèque de vision par ordinateur pour la détection de points clés sur la main, chargée via CDN.
-
-📂 Structure du projet
+📂 Structure du dépôt
 Plaintext
-├── index.html    # Structure principale de l'application
-├── style.css     # Design, animations et mise en page
-├── script.js     # Logique de détection et manipulation du DOM
-└── README.md     # Documentation du projet
-⚙️ Comment ça marche ?
-Initialisation : Le script initialise l'objet Hands avec une configuration de précision (minDetectionConfidence: 0.7) et charge le modèle depuis le CDN de MediaPipe.
+├── index.html    # Structure et balises MediaPipe
+├── style.css     # Mise en page et design responsive
+└── script.js     # Logique de détection et contrôle du DOM
+🚀 Mise en route
+Clonez ce dépôt sur votre machine.
 
-Flux vidéo : La bibliothèque Camera capture les frames en temps réel et les envoie au modèle pour analyse.
+Utilisez un serveur local (comme Live Server sur VS Code) pour ouvrir index.html.
 
-Analyse des Landmarks :
+Autorisez l'accès à votre webcam.
 
-Le modèle renvoie 21 points (coordonnées x, y, z).
-
-isHandOpen() : Calcule la distance entre le bout des doigts et le poignet pour déterminer si la main est ouverte.
-
-isThumbAndIndexClosed() : Vérifie si le pouce et l'index sont repliés vers le poignet pour activer la fonction de scroll.
-
-Réaction (DOM) : JavaScript modifie dynamiquement la propriété CSS display de la boîte d'info ou exécute window.scrollBy() selon la position verticale du poignet.
-
-📦 Installation
-Aucune installation de dépendances (npm/yarn) n'est requise. Il suffit de :
-
-Cloner ce dépôt.
-
-Ouvrir index.html dans un navigateur moderne (Chrome/Edge recommandés).
-
-Autoriser l'accès à la webcam lorsqu'il est demandé.
-
-Note importante : Pour que la caméra fonctionne, la page doit être servie via un serveur local (ex: extension Live Server sur VS Code) ou via HTTPS, car les navigateurs bloquent l'accès à la caméra sur les fichiers locaux (file://).
+Note : L'accès à la caméra nécessite un serveur local ou une connexion HTTPS. Les navigateurs restreignent l'accès getUserMedia sur les fichiers locaux simples (file://).
